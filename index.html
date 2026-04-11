@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang='da'>
+<head>
+<meta charset='utf-8'/>
+<meta name='viewport' content='width=device-width,initial-scale=1'/>
+<title>Mission Control</title>
+<style>
+:root { --bg:#0b1220; --card:#111827; --line:#1f2937; --text:#e5e7eb; --muted:#94a3b8; --ok:#22c55e; --warn:#f59e0b; --bad:#ef4444; --blue:#3b82f6; }
+* { box-sizing:border-box }
+body { margin:0; background:var(--bg); color:var(--text); font-family:Inter,system-ui,Arial,sans-serif; padding:14px; }
+.wrap { max-width:860px; margin:0 auto; }
+h1 { margin:0 0 4px; font-size:28px; }
+.small { color:var(--muted); font-size:13px; }
+.grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:12px; }
+@media (max-width:640px) { .grid { grid-template-columns:1fr; } }
+.card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px; }
+.kpi { font-size:28px; font-weight:800; line-height:1; margin-top:4px; }
+.label { color:var(--muted); font-size:13px; }
+.ok { color:var(--ok); } .warn{color:var(--warn)} .bad{color:var(--bad)}
+.bar { height:10px; background:#0f172a; border:1px solid var(--line); border-radius:999px; overflow:hidden; margin-top:8px; }
+.bar span { display:block; height:100%; background:linear-gradient(90deg,var(--blue),#60a5fa); }
+ul { margin:8px 0 0 18px; padding:0; }
+li { margin:6px 0; }
+.tag { display:inline-block; padding:3px 8px; border-radius:999px; border:1px solid var(--line); color:var(--muted); font-size:12px; margin-right:6px; }
+hr { border:none; border-top:1px solid var(--line); margin:10px 0; }
+</style>
+</head>
+<body>
+<div class='wrap'>
+  <h1>Mission Control</h1>
+  <div class='small'>Opdateret: 2026-04-10 22:18</div>
+
+  <div class='card' style='margin-top:12px;'>
+    <div class='label'>Overordnet fremdrift på opgaven</div>
+    <div class='kpi'>85%</div>
+    <div class='bar'><span style='width:85%'></span></div>
+    <div class='small' style='margin-top:8px;'>Vi er i eksekveringsfasen: leads + outreach + mødebooking.</div>
+  </div>
+
+  <div class='grid'>
+    <div class='card'><div class='label'>Done</div><div class='kpi ok'>14</div></div>
+    <div class='card'><div class='label'>Aktive nu</div><div class='kpi warn'>0</div></div>
+    <div class='card'><div class='label'>Fejlede</div><div class='kpi bad'>0</div></div>
+    <div class='card'><div class='label'>Betalende skoler</div><div class='kpi'>0/20</div></div>
+  </div>
+
+  <div class='card' style='margin-top:10px;'>
+    <div class='label'>Næste 3 konkrete handlinger</div>
+    <ul>
+      <li>Send første batch outreach til top-20 gymnasier.</li>
+      <li>Book minimum 3 møder i kalenderen.</li>
+      <li>Kør opfølgning efter 4-5 dage på alle uden svar.</li>
+    </ul>
+  </div>
+
+  <div class='card' style='margin-top:10px;'>
+    <div class='label'>Status nu</div>
+    <div style='margin-top:8px;'>
+      <span class='tag'>Mål: 20 skoler i 2026</span>
+      <span class='tag'>Fokus: Salg/outreach</span>
+      <span class='tag'>Kanal: #general</span>
+    </div>
+    <hr/>
+    <div class='small'>Hvis noget går galt, får du kun fejl/blokeringer. Ingen støj.</div>
+  </div>
+</div>
+</body>
+</html>

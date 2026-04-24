@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    background-color: theme('colors.canvas');
+    color: theme('colors.ink');
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: theme('fontFamily.display');
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-organic bg-white/60 backdrop-blur-sm shadow-soft border border-ink/5;
+  }
+
+  .chip {
+    @apply rounded-full border border-ink/10 bg-white/70 px-4 py-2 text-sm font-medium transition
+      hover:border-olive/40 hover:bg-white;
+  }
+
+  .chip-active {
+    @apply border-olive bg-olive text-white hover:border-olive hover:bg-olive;
+  }
+
+  .prose-organic {
+    @apply leading-relaxed text-ink/85;
+  }
+
+  .prose-organic h1,
+  .prose-organic h2,
+  .prose-organic h3 {
+    @apply font-display text-ink mt-8 mb-3;
+  }
+
+  .prose-organic p {
+    @apply my-4;
+  }
+
+  .prose-organic ul,
+  .prose-organic ol {
+    @apply pl-6 my-4;
+  }
+
+  .prose-organic ul {
+    @apply list-disc;
+  }
+
+  .prose-organic ol {
+    @apply list-decimal;
+  }
+
+  .prose-organic a {
+    @apply text-olive underline underline-offset-4;
+  }
+
+  .prose-organic strong {
+    @apply text-ink font-semibold;
+  }
+
+  .prose-organic blockquote {
+    @apply border-l-4 border-olive/40 pl-4 italic text-ink/70 my-4;
+  }
+}
+
+.spinner {
+  width: 56px;
+  height: 56px;
+  border-radius: 9999px;
+  border: 3px solid rgba(90, 90, 64, 0.15);
+  border-top-color: #5a5a40;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.audio-progress {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.audio-progress::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 14px;
+  width: 14px;
+  border-radius: 9999px;
+  background: #fdfcfb;
+  border: 2px solid #5a5a40;
+  cursor: pointer;
+}
+
+.audio-progress::-moz-range-thumb {
+  height: 14px;
+  width: 14px;
+  border-radius: 9999px;
+  background: #fdfcfb;
+  border: 2px solid #5a5a40;
+  cursor: pointer;
+}
